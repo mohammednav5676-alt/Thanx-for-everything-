@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Gift For My Princess 💖</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:linear-gradient(to bottom,#ffd1dc,#ffc0cb,#ffb6c1);
+min-height:100vh;
+overflow-x:hidden;
+text-align:center;
+padding:20px;
+}
+
+h1{
+color:purple;
+margin-top:20px;
+font-size:2.5rem;
+}
+
+.subtitle{
+color:#6a0dad;
+margin-bottom:20px;
+}
+
+.petals{
+position:fixed;
+top:-10px;
+font-size:20px;
+animation:fall linear infinite;
+z-index:1;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh) rotate(360deg);
+}
+}
+
+.gift-box{
+margin:30px auto;
+width:150px;
+height:150px;
+background:#ff4d6d;
+border-radius:15px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:70px;
+cursor:pointer;
+box-shadow:0 0 20px rgba(255,0,100,.4);
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+50%{
+transform:translateY(-10px);
+}
+}
+
+.gift-message{
+display:none;
+background:white;
+padding:20px;
+border-radius:15px;
+margin:20px auto;
+max-width:700px;
+color:#6a0dad;
+font-size:18px;
+}
+
+.envelope{
+width:300px;
+height:180px;
+background:#ff5c8d;
+margin:25px auto;
+position:relative;
+cursor:pointer;
+border-radius:8px;
+overflow:hidden;
+box-shadow:0 5px 15px rgba(0,0,0,.2);
+z-index:2;
+}
+
+.envelope::before{
+content:"💌";
+position:absolute;
+font-size:60px;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+}
+
+.letter{
+display:none;
+background:#ffccd5;
+border:3px solid #ff4d6d;
+color:#800040;
+padding:20px;
+margin:10px auto;
+max-width:700px;
+border-radius:15px;
+font-size:18px;
+line-height:1.8;
+animation:fadeIn .8s;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+</style>
+</head>
+
+<body>
+
+<h1>💖 A Little Gift For My Cute Princess 💖</h1>
+<p class="subtitle">Click the letters to discover what's inside ✨</p>
+
+<div class="gift-box" onclick="openGift()">🎁</div>
+
+<div class="gift-message" id="giftMessage">
+<h2>🎁 Surprise Opened 🎁</h2>
+<br>
+<p>
+Dear Cute Princess,
+
+Thank you for being such a wonderful person. Every conversation with you makes my day brighter.
+
+Are you a magician? Because every time your message appears, everything else disappears. ❤️
+
+Are your eyes made of stars? Because they shine even in my thoughts. ✨
+
+If beauty were a crime, my lady, you'd definitely be serving a life sentence. 😏🌹
+
+With admiration and a little bit of flirting,
+
+<br><br>
+<b>— Naveed ❤️</b>
+</p>
+</div>
+
+<div class="envelope" onclick="openLetter('l1')"></div>
+<div class="letter" id="l1">
+<h3>💌 My Cute Princess</h3>
+<p>
+From the very first conversations, I noticed how kind-hearted you are. Your kindness and gentle way of speaking make every moment special. Some people are beautiful because of their appearance, but you are beautiful because of your heart too.
+
+<br><br>
+— From Naveed ❤️
+</p>
+</div>
+
+<div class="envelope" onclick="openLetter('l2')"></div>
+<div class="letter" id="l2">
+<h3>🌹 My Lady</h3>
+<p>
+Your caring nature is one of the sweetest things about you. You have a way of making people feel comfortable and valued. Every message from you brings happiness and warmth.
+
+<br><br>
+— From Naveed ❤️
+</p>
+</div>
+
+<div class="envelope" onclick="openLetter('l3')"></div>
+<div class="letter" id="l3">
+<h3>✨ Beautiful Eyes</h3>
+<p>
+Your eyes are truly beautiful. They sparkle like stars in a peaceful sky and carry a charm that's impossible to ignore. Sometimes I think they tell stories without saying a single word.
+
+<br><br>
+— From Naveed ❤️
+</p>
+</div>
+
+<div class="envelope" onclick="openLetter('l4')"></div>
+<div class="letter" id="l4">
+<h3>👑 Cute Princess</h3>
+<p>
+Your beauty is not only in your smile but also in your personality. Your kindness, charm, and sweet nature make you even more beautiful. You're someone who naturally brightens every room.
+
+<br><br>
+— From Naveed ❤️
+</p>
+</div>
+
+<script>
+
+function openGift(){
+document.getElementById("giftMessage").style.display="block";
+}
+
+function openLetter(id){
+let letter=document.getElementById(id);
+
+if(letter.style.display==="block"){
+letter.style.display="none";
+}
+else{
+letter.style.display="block";
+}
+}
+
+for(let i=0;i<25;i++){
+let petal=document.createElement("div");
+petal.classList.add("petals");
+petal.innerHTML="🌹";
+petal.style.left=Math.random()*100+"vw";
+petal.style.animationDuration=(5+Math.random()*8)+"s";
+petal.style.opacity=Math.random();
+document.body.appendChild(petal);
+}
+
+</script>
+
+</body>
+</html>
